@@ -36,3 +36,17 @@ footer {
   margin-top: 2rem;
   background: #E5E7EB;
 }
+
+.work {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+.work li {
+  flex: 1;
+  background: white;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 1rem;
+}
