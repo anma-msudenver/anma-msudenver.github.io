@@ -42,6 +42,7 @@ footer {
   gap: 1rem;
   list-style: none;
   padding: 0;
+  flex-direction: column;
 }
 .work li {
   flex: 1;
@@ -56,3 +57,10 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+@media (min-width: 700px) {
+  .work {
+    flex-direction: row;
+  }
+}
+
