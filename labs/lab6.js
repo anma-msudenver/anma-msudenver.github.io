@@ -30,6 +30,12 @@ function showTrees() {
 
 async function loadTrees() {
   const response = await fetch("../data/place.json");
+
+  if (!response.ok) {
+    summary.textContent = "Sorry, the data could not be loaded.";
+    return;
+  }
+
   trees = await response.json();
   showTrees();
 }
