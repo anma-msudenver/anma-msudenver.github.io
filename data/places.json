@@ -1,0 +1,7 @@
+[
+  { "name": "Bur Oak", "height": 60, "healthy": true, "lat": 39.7432, "lng": -105.0051 },
+  { "name": "Honeylocust", "height": 45, "healthy": true, "lat": 39.7441, "lng": -105.0038 },
+  { "name": "Blue Spruce", "height": 30, "healthy": false, "lat": 39.7427, "lng": -105.0062 },
+  { "name": "Cottonwood", "height": 75, "healthy": true, "lat": 39.7419, "lng": -105.0029 },
+  { "name": "Crabapple", "height": 20, "healthy": true, "lat": 39.7436, "lng": -105.0044 }
+]
