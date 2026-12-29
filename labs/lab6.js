@@ -29,7 +29,7 @@ function showTrees() {
 }
 
 async function loadTrees() {
-  const response = await fetch("../data/places.json");
+  const response = await fetch("../data/place.json");
   trees = await response.json();
   showTrees();
 }
