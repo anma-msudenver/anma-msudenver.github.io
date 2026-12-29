@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 6 - Trees on Campus</title>
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Lab 6: Trees on Campus</h1>
+    </header>
+    <main>
+      <p>These are trees that I mapped on campus. The heights are
+        my own estimates, in feet.</p>
+      <label for="size">Show:</label>
+      <select id="size">
+        <option value="all">All trees</option>
+        <option value="tall">Tall (50 feet or more)</option>
+        <option value="medium">Medium (35 to under 50 feet)</option>
+        <option value="short">Short (under 35 feet)</option>
+      </select>
+      <p id="summary">Loading the data...</p>
+      <ul id="place-list"></ul>
+      <p><a href="../index.html">Back to my homepage</a></p>
+    </main>
+    <script src="lab6.js"></script>
+  </body>
+</html>
