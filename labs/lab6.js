@@ -1,12 +1,11 @@
-// OPTION 2: highlight button. Replaces the whole lab6.js.
-// In lab6.html, add this line above <p id="summary">:
-//   <button id="highlight-button">Highlight healthy trees</button>
-// In style.css, add the .highlight rule from Part A at the end.
+// OPTION 3: minimum height. Replaces the whole lab6.js.
+// In lab6.html, add these two lines above <p id="summary">:
+//   <label for="min-height">At least this tall (feet):</label>
+//   <input type="number" id="min-height" value="0">
 let trees = [];
-let highlightOn = false;
 const summary = document.querySelector("#summary");
 const list = document.querySelector("#place-list");
-const highlightButton = document.querySelector("#highlight-button");
+const minBox = document.querySelector("#min-height");
 const sizeMenu = document.querySelector("#size");
 
 function getClass(height) {
@@ -21,15 +20,13 @@ function getClass(height) {
 
 function showTrees() {
   const size = sizeMenu.value;
+  const min = Number(minBox.value);
   let count = 0;
   list.textContent = "";
   for (const tree of trees) {
-    if (size === "all" || getClass(tree.height) === size) {
+    if ((size === "all" || getClass(tree.height) === size) && tree.height >= min) {
       const item = document.createElement("li");
       item.textContent = `${tree.name}: ${tree.height} feet`;
-      if (highlightOn && tree.healthy) {
-        item.classList.add("highlight");
-      }
       list.append(item);
       count = count + 1;
     }
@@ -48,10 +45,5 @@ async function loadTrees() {
 }
 
 sizeMenu.addEventListener("change", showTrees);
-
-highlightButton.addEventListener("click", () => {
-  highlightOn = !highlightOn;
-  showTrees();
-});
-
+minBox.addEventListener("input", showTrees);
 loadTrees();
