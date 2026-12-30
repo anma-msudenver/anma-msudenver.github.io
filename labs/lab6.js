@@ -1,7 +1,12 @@
-// OPTION 1: average. Replaces the whole lab6.js. No change in lab6.html.
+// OPTION 2: highlight button. Replaces the whole lab6.js.
+// In lab6.html, add this line above <p id="summary">:
+//   <button id="highlight-button">Highlight healthy trees</button>
+// In style.css, add the .highlight rule from Part A at the end.
 let trees = [];
+let highlightOn = false;
 const summary = document.querySelector("#summary");
 const list = document.querySelector("#place-list");
+const highlightButton = document.querySelector("#highlight-button");
 const sizeMenu = document.querySelector("#size");
 
 function getClass(height) {
@@ -17,23 +22,19 @@ function getClass(height) {
 function showTrees() {
   const size = sizeMenu.value;
   let count = 0;
-  let total = 0;
   list.textContent = "";
   for (const tree of trees) {
     if (size === "all" || getClass(tree.height) === size) {
       const item = document.createElement("li");
       item.textContent = `${tree.name}: ${tree.height} feet`;
+      if (highlightOn && tree.healthy) {
+        item.classList.add("highlight");
+      }
       list.append(item);
       count = count + 1;
-      total = total + tree.height;
     }
   }
-  if (count > 0) {
-    const average = total / count;
-    summary.textContent = `Trees shown: ${count}. Average height: ${average.toFixed(1)} feet`;
-  } else {
-    summary.textContent = "No trees in this class.";
-  }
+  summary.textContent = `Trees shown: ${count}`;
 }
 
 async function loadTrees() {
@@ -47,4 +48,10 @@ async function loadTrees() {
 }
 
 sizeMenu.addEventListener("change", showTrees);
+
+highlightButton.addEventListener("click", () => {
+  highlightOn = !highlightOn;
+  showTrees();
+});
+
 loadTrees();
