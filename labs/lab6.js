@@ -29,7 +29,7 @@ function showTrees() {
 }
 
 async function loadTrees() {
-  const response = await fetch("../data/place.json");
+  const response = await fetch("../data/places.json");
 
   if (!response.ok) {
     summary.textContent = "Sorry, the data could not be loaded.";
