@@ -61,8 +61,13 @@ img {
 @media (min-width: 700px) {
   .work {
     flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .work li {
+    flex: 0 1 240px;
   }
 }
+
 
 .highlight {
   background: #FEF08A;
