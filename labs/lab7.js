@@ -4,18 +4,34 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
 
+let trees = [];
 const summary = document.querySelector("#summary");
-
+const sizeMenu = document.querySelector("#size");
 const treeLayer = L.featureGroup().addTo(map);
 
-function getColor(height) {
+function getClass(height) {
   if (height >= 50) {
-    return "darkgreen";
+    return "tall";
   } else if (height >= 35) {
-    return "mediumseagreen";
+    return "medium";
   } else {
-    return "palegreen";
+    return "short";
   }
+}
+
+function showTrees() {
+  const size = sizeMenu.value;
+  let count = 0;
+  treeLayer.clearLayers();
+  for (const tree of trees) {
+    if (size === "all" || getClass(tree.height) === size) {
+      L.marker([tree.lat, tree.lng], { alt: tree.name })
+        .bindPopup(`<b>${tree.name}</b><br>${tree.height} feet`)
+        .addTo(treeLayer);
+      count = count + 1;
+    }
+  }
+  summary.textContent = `Trees on the map: ${count}`;
 }
 
 async function loadTrees() {
@@ -24,20 +40,10 @@ async function loadTrees() {
     summary.textContent = "Sorry, the data could not be loaded.";
     return;
   }
-  const trees = await response.json();
-  for (const tree of trees) {
-    L.circleMarker([tree.lat, tree.lng], {
-      radius: 9,
-      color: "black",
-      weight: 1,
-      fillColor: getColor(tree.height),
-      fillOpacity: 0.9
-    })
-      .bindPopup(`<b>${tree.name}</b><br>${tree.height} feet`)
-      .addTo(treeLayer);
-  }
+  trees = await response.json();
+  showTrees();
   map.fitBounds(treeLayer.getBounds());
-  summary.textContent = `Trees on the map: ${trees.length}`;
 }
 
+sizeMenu.addEventListener("change", showTrees);
 loadTrees();
