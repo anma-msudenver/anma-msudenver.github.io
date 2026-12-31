@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 7 - A Map of Trees on Campus</title>
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Lab 7: A Map of Trees on Campus</h1>
+    </header>
+    <main>
+      <p>This map shows trees that I mapped on campus. Click a marker
+        to see the name and the height of a tree.</p>
+      <p id="summary">Loading the data...</p>
+      <div id="map"></div>
+      <p>Data: my own field work. The heights are my own estimates,
+        in feet.</p>
+      <p><a href="lab6.html">See the same data as a list</a></p>
+      <p><a href="../index.html">Back to my homepage</a></p>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="anonymous"></script>
+    <script src="lab7.js"></script>
+  </body>
+</html>

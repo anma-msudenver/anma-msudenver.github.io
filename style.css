@@ -68,10 +68,12 @@ img {
   }
 }
 
-
 .highlight {
   background: #FEF08A;
   border-left: 6px solid #B45309;
   padding: 0.25rem 0.5rem;
 }
 
+#map {
+  height: 400px;
+}
