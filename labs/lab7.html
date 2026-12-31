@@ -17,6 +17,13 @@
     <main>
       <p>This map shows trees that I mapped on campus. Click a marker
         to see the name and the height of a tree.</p>
+      <label for="size">Show:</label>
+      <select id="size">
+        <option value="all">All trees</option>
+        <option value="tall">Tall (50 feet or more)</option>
+        <option value="medium">Medium (35 to under 50 feet)</option>
+        <option value="short">Short (under 35 feet)</option>
+      </select>
       <p id="summary">Loading the data...</p>
       <div id="map"></div>
       <p>Data: my own field work. The heights are my own estimates,
