@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="../style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorado Map Game</title>
+  </head>
+<body>
+  <header>
+    <h1>How Well Do You Know Colorado?</h1>
+  </header>
+  <main>
+    <p>Read the question, then click the map where you think the
+      place is. A guess counts as correct if it is within
+      50 kilometers.</p>
+    <p id="question"></p>
+    <div id="map"></div>
+    <p id="result" aria-live="polite"></p>
+    <p>Score: <span id="score">0</span></p>
+    <button id="next" type="button">Next</button>
+    <button id="again" type="button" hidden>Play again</button>
+    <p>Sources: National Park Service, U.S. Geological Survey</p>
+    <p><a href="../index.html">Back to my homepage</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="anonymous"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>
