@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Denver Households without a Car, 2017 to 2021</title>
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Denver Households without a Car, 2017 to 2021</h1>
+    </header>
+    <main>
+      <p>Where in Denver do many households live without a car? The darker the
+        color, the more households don't have one. Click a neighborhood to see
+        the numbers.</p>
+      <p id="summary">Loading the data...</p>
+      <div id="map"></div>
+      <p>Data: City and County of Denver, Open Data Catalog. The numbers are
+        estimates from the American Community Survey, 2017 to 2021.</p>
+      <p>Please read this map with care. The numbers are estimates from a survey,
+        and they show whole neighborhoods, not single households. The map also
+        doesn't tell you why people have no car: some can't afford one, and
+        others don't need one.</p>
+      <p><a href="../index.html">Back to my homepage</a></p>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="anonymous"></script>
+    <script src="mymap.js"></script>
+  </body>
+</html>
