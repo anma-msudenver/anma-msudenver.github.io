@@ -17,6 +17,7 @@ const baseMaps = {
 const layerControl = L.control.layers(baseMaps).addTo(map);
 
 const summary = document.querySelector("#summary");
+const menu = document.querySelector("#nbhdMenu");
 
 const neighborhoodStyle = {
   color: "#5B2C83",
@@ -32,12 +33,6 @@ function addPopup(feature, layer) {
      ${info.population.toLocaleString()} people<br>
      ${Math.round(info.renters)}% of the homes are rented`
   );
-  layer.on("mouseover", () => {
-    layer.setStyle({ weight: 4, fillOpacity: 0.6 });
-  });
-  layer.on("mouseout", () => {
-    layer.setStyle(neighborhoodStyle);
-  });
 }
 
 async function loadNeighborhoods() {
@@ -56,6 +51,20 @@ async function loadNeighborhoods() {
   layerControl.addOverlay(layer, "Neighborhoods");
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
+  data.features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
+  for (const feature of data.features) {
+    const option = document.createElement("option");
+    option.textContent = feature.properties.name;
+    menu.append(option);
+  }
+  menu.addEventListener("change", () => {
+    layer.eachLayer((item) => {
+      if (item.feature.properties.name === menu.value) {
+        map.fitBounds(item.getBounds());
+        item.openPopup();
+      }
+    });
+  });
   loadLibraries();
 }
 
