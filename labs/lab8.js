@@ -6,7 +6,16 @@ const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 const summary = document.querySelector("#summary");
- 
+
+function addPopup(feature, layer) {
+  const info = feature.properties;
+  layer.bindPopup(
+    `<b>${info.name}</b><br>
+     ${info.population.toLocaleString()} people<br>
+     ${Math.round(info.renters)}% of the homes are rented`
+  );
+}
+
 async function loadNeighborhoods() {
   const response = await fetch("../data/neighborhoods.geojson");
   if (!response.ok) {
@@ -14,7 +23,10 @@ async function loadNeighborhoods() {
     return;
   }
   const data = await response.json();
-  const layer = L.geoJSON(data).addTo(map);
+  const layer = L.geoJSON(data, {
+    onEachFeature: addPopup
+  }).addTo(map);
+
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
 }
