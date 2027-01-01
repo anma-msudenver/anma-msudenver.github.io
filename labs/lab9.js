@@ -34,6 +34,15 @@ function getStyle(feature) {
   };
 }
 
+function addPopup(feature, layer) {
+  const info = feature.properties;
+  layer.bindPopup(
+    `<b>${info.name}</b><br>
+     ${info.renters.toFixed(1)}% of the homes are rented<br>
+     ${info.population.toLocaleString()} people`
+  );
+}
+
 async function loadNeighborhoods() {
   const response = await fetch("../data/neighborhoods.geojson");
   if (!response.ok) {
@@ -43,9 +52,9 @@ async function loadNeighborhoods() {
   const data = await response.json();
   const layer = L.geoJSON(data, {
     style: getStyle,
+    onEachFeature: addPopup,
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
-
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
 }
