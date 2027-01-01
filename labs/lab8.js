@@ -1,5 +1,5 @@
 const map = L.map("map").setView([39.74, -104.98], 11);
- 
+
 const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: "&copy; OpenStreetMap contributors"
@@ -9,7 +9,7 @@ const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
   maxZoom: 17,
   attribution: "&copy; OpenStreetMap contributors | &copy; OpenTopoMap (CC-BY-SA)"
 });
- 
+
 const baseMaps = {
   "Streets": streets,
   "Topographic": topo
@@ -46,11 +46,36 @@ async function loadNeighborhoods() {
     onEachFeature: addPopup,
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
-
   layerControl.addOverlay(layer, "Neighborhoods");
-  
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
+  loadLibraries();
 }
- 
+
 loadNeighborhoods();
+
+function makeCircle(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 7,
+    color: "black",
+    weight: 1,
+    fillColor: "orange",
+    fillOpacity: 0.9
+  });
+}
+
+function addLibraryPopup(feature, layer) {
+  const info = feature.properties;
+  layer.bindPopup(`<b>${info.name}</b><br>${info.address}`);
+}
+
+async function loadLibraries() {
+  const response = await fetch("../data/libraries.geojson");
+  const data = await response.json();
+  const layer = L.geoJSON(data, {
+    pointToLayer: makeCircle,
+    onEachFeature: addLibraryPopup,
+    attribution: "Libraries: City and County of Denver"
+  }).addTo(map);
+  layerControl.addOverlay(layer, "Libraries");
+}
