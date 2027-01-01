@@ -8,6 +8,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
  
 const summary = document.querySelector("#summary");
 const layerUrl = "https://services5.arcgis.com/uv9ZRM2b74388t77/arcgis/rest/services/Tree_anma/FeatureServer/0";
+const layerControl = L.control.layers(null, null, { collapsed: false }).addTo(map);
 
 const kinds = [
   { species: "Ash", color: "#1b9e77" },
@@ -71,6 +72,9 @@ async function loadTrees() {
     onEachFeature: addPopup,
     attribution: "Trees: GIS 3410 student project, MSU Denver"
   }).addTo(map);
+  
+  layerControl.addOverlay(layer, "My trees");
+
   map.fitBounds(layer.getBounds());
   summary.textContent = `Trees that I mapped: ${data.features.length}`;
 }
