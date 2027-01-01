@@ -35,6 +35,20 @@ function makeCircle(feature, latlng) {
   });
 }
 
+function addPopup(feature, layer) {
+  const info = feature.properties;
+  let height = "not measured";
+  if (info.height_ft !== null) {
+    height = `about ${info.height_ft} feet`;
+  }
+  layer.bindPopup(
+    `<b>${info.species}</b><br>
+     Health: ${info.health}<br>
+     Height: ${height}<br>
+     Mapped on: ${info.date_collected}`
+  );
+}
+
 async function loadTrees() {
   const params = new URLSearchParams({
     where: "1=1",
@@ -54,9 +68,9 @@ async function loadTrees() {
   }
   const layer = L.geoJSON(data, {
     pointToLayer: makeCircle,
+    onEachFeature: addPopup,
     attribution: "Trees: GIS 3410 student project, MSU Denver"
   }).addTo(map);
-
   map.fitBounds(layer.getBounds());
   summary.textContent = `Trees that I mapped: ${data.features.length}`;
 }
