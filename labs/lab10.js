@@ -77,3 +77,16 @@ async function loadTrees() {
  
 loadTrees();
 
+const legend = L.control({ position: "bottomright" });
+
+legend.onAdd = function () {
+  const box = L.DomUtil.create("div", "legend");
+  box.innerHTML = "<b>Trees that I mapped</b><br>";
+  for (const k of kinds) {
+    box.innerHTML += `<span style="background: ${k.color}"></span>${k.species}<br>`;
+  }
+  box.innerHTML += `<span style="background: #999999"></span>Other<br>`;
+  return box;
+};
+
+legend.addTo(map);
