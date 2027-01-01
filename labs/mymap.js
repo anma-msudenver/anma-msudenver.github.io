@@ -44,6 +44,13 @@ function addPopup(feature, layer) {
      ${info.nocar.toFixed(1)}% of the households have no car<br>
      ${info.households.toLocaleString()} households`
   );
+  layer.on("mouseover", () => {
+    layer.setStyle({ color: "black", weight: 4 });
+    layer.bringToFront();
+  });
+  layer.on("mouseout", () => {
+    layer.setStyle(getStyle(feature));
+  });
 }
 
 async function loadNeighborhoods() {
