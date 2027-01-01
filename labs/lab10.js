@@ -9,6 +9,32 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const summary = document.querySelector("#summary");
 const layerUrl = "https://services5.arcgis.com/uv9ZRM2b74388t77/arcgis/rest/services/Tree_anma/FeatureServer/0";
 
+const kinds = [
+  { species: "Ash", color: "#1b9e77" },
+  { species: "Cottonwood", color: "#d95f02" },
+  { species: "Honeylocust", color: "#7570b3" },
+  { species: "Linden", color: "#e7298a" }
+];
+
+function getColor(species) {
+  for (const k of kinds) {
+    if (k.species === species) {
+      return k.color;
+    }
+  }
+  return "#999999";
+}
+ 
+function makeCircle(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 8,
+    color: "#333333",
+    weight: 1,
+    fillColor: getColor(feature.properties.species),
+    fillOpacity: 0.7
+  });
+}
+
 async function loadTrees() {
   const params = new URLSearchParams({
     where: "1=1",
@@ -27,8 +53,10 @@ async function loadTrees() {
     return;
   }
   const layer = L.geoJSON(data, {
+    pointToLayer: makeCircle,
     attribution: "Trees: GIS 3410 student project, MSU Denver"
   }).addTo(map);
+
   map.fitBounds(layer.getBounds());
   summary.textContent = `Trees that I mapped: ${data.features.length}`;
 }
