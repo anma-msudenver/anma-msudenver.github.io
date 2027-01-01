@@ -56,16 +56,20 @@ async function loadTrees() {
     outFields: "species,health,height_ft,date_collected",
     f: "geojson"
   });
-  const response = await fetch(`${layerUrl}/query?${params}`);
-  if (!response.ok) {
-    summary.textContent = "Sorry, the trees could not be loaded.";
-    return;
+  let note = "";
+  let response = await fetch(`${layerUrl}/query?${params}`);
+  let data = null;
+  if (response.ok) {
+    data = await response.json();
   }
-  const data = await response.json();
-  if (data.error) {
-    summary.textContent = "Sorry, the trees could not be loaded.";
-    console.log(data.error);
-    return;
+  if (data === null || data.error) {
+    response = await fetch("../data/trees.geojson");
+    if (!response.ok) {
+      summary.textContent = "Sorry, the trees could not be loaded.";
+      return;
+    }
+    data = await response.json();
+    note = " (saved copy)";
   }
   const layer = L.geoJSON(data, {
     pointToLayer: makeCircle,
@@ -74,7 +78,7 @@ async function loadTrees() {
   }).addTo(map);
   layerControl.addOverlay(layer, "My trees");
   map.fitBounds(layer.getBounds());
-  summary.textContent = `Trees that I mapped: ${data.features.length}`;
+  summary.textContent = `Trees that I mapped: ${data.features.length}${note}`;
 }
 
 loadTrees();
@@ -115,18 +119,9 @@ function addCityPopup(feature, layer) {
   );
 }
 
-const cityMenu = document.querySelector("#city-species");
-
-const cityLayer = L.geoJSON(null, {
-  pointToLayer: makeCityCircle,
-  onEachFeature: addCityPopup,
-  attribution: "City trees: City and County of Denver"
-}).addTo(map);
-layerControl.addOverlay(cityLayer, "The city's trees");
-
-async function loadCityTrees(species) {
+async function loadCityTrees() {
   const params = new URLSearchParams({
-    where: `NEIGHBOR = 'Auraria' AND SPECIES_COMMON LIKE '${species}%'`,
+    where: "NEIGHBOR = 'Auraria' AND SPECIES_COMMON NOT LIKE '%Vacant%' AND SPECIES_COMMON NOT LIKE '%Stump%'",
     outFields: "SPECIES_COMMON,CONDITION",
     f: "geojson"
   });
@@ -141,11 +136,14 @@ async function loadCityTrees(species) {
     console.log(data.error);
     return;
   }
-  cityLayer.clearLayers();
-  cityLayer.addData(data);
+  const cityLayer = L.geoJSON(data, {
+    pointToLayer: makeCityCircle,
+    onEachFeature: addCityPopup,
+    attribution: "City trees: City and County of Denver"
+  }).addTo(map);
   cityLayer.bringToBack();
+  layerControl.addOverlay(cityLayer, "The city's trees");
   citySummary.textContent = `Trees on the city's list: ${data.features.length.toLocaleString()}`;
 }
 
-cityMenu.addEventListener("change", () => loadCityTrees(cityMenu.value));
-loadCityTrees(cityMenu.value);
+loadCityTrees();
