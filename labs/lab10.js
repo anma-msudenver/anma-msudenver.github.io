@@ -50,32 +50,6 @@ function addPopup(feature, layer) {
   );
 }
 
-const healthMenu = document.querySelector("#health");
-let treeData = null;
-
-function isVisible(feature) {
-  return healthMenu.value === "all" || feature.properties.health === healthMenu.value;
-}
-
-const treeLayer = L.geoJSON(null, {
-  filter: isVisible,
-  pointToLayer: makeCircle,
-  onEachFeature: addPopup,
-  attribution: "Trees: GIS 3410 student project, MSU Denver"
-}).addTo(map);
-layerControl.addOverlay(treeLayer, "My trees");
-
-function showTrees() {
-  if (treeData === null) {
-    return;
-  }
-  treeLayer.clearLayers();
-  treeLayer.addData(treeData);
-  summary.textContent = `Trees that I mapped: ${treeLayer.getLayers().length}`;
-}
-
-healthMenu.addEventListener("change", showTrees);
-
 async function loadTrees() {
   const params = new URLSearchParams({
     where: "1=1",
@@ -93,9 +67,14 @@ async function loadTrees() {
     console.log(data.error);
     return;
   }
-  treeData = data;
-  showTrees();
-  map.fitBounds(treeLayer.getBounds());
+  const layer = L.geoJSON(data, {
+    pointToLayer: makeCircle,
+    onEachFeature: addPopup,
+    attribution: "Trees: GIS 3410 student project, MSU Denver"
+  }).addTo(map);
+  layerControl.addOverlay(layer, "My trees");
+  map.fitBounds(layer.getBounds());
+  summary.textContent = `Trees that I mapped: ${data.features.length}`;
 }
 
 loadTrees();
@@ -136,9 +115,18 @@ function addCityPopup(feature, layer) {
   );
 }
 
-async function loadCityTrees() {
+const cityMenu = document.querySelector("#city-species");
+
+const cityLayer = L.geoJSON(null, {
+  pointToLayer: makeCityCircle,
+  onEachFeature: addCityPopup,
+  attribution: "City trees: City and County of Denver"
+}).addTo(map);
+layerControl.addOverlay(cityLayer, "The city's trees");
+
+async function loadCityTrees(species) {
   const params = new URLSearchParams({
-    where: "NEIGHBOR = 'Auraria' AND SPECIES_COMMON NOT LIKE '%Vacant%' AND SPECIES_COMMON NOT LIKE '%Stump%'",
+    where: `NEIGHBOR = 'Auraria' AND SPECIES_COMMON LIKE '${species}%'`,
     outFields: "SPECIES_COMMON,CONDITION",
     f: "geojson"
   });
@@ -153,14 +141,11 @@ async function loadCityTrees() {
     console.log(data.error);
     return;
   }
-  const cityLayer = L.geoJSON(data, {
-    pointToLayer: makeCityCircle,
-    onEachFeature: addCityPopup,
-    attribution: "City trees: City and County of Denver"
-  }).addTo(map);
+  cityLayer.clearLayers();
+  cityLayer.addData(data);
   cityLayer.bringToBack();
-  layerControl.addOverlay(cityLayer, "The city's trees");
   citySummary.textContent = `Trees on the city's list: ${data.features.length.toLocaleString()}`;
 }
 
-loadCityTrees();
+cityMenu.addEventListener("change", () => loadCityTrees(cityMenu.value));
+loadCityTrees(cityMenu.value);
