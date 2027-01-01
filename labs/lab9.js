@@ -25,6 +25,15 @@ function getColor(value) {
   return "#cccccc";
 }
 
+function getStyle(feature) {
+  return {
+    color: "#666666",
+    weight: 1,
+    fillColor: getColor(feature.properties.renters),
+    fillOpacity: 0.7
+  };
+}
+
 async function loadNeighborhoods() {
   const response = await fetch("../data/neighborhoods.geojson");
   if (!response.ok) {
@@ -33,8 +42,10 @@ async function loadNeighborhoods() {
   }
   const data = await response.json();
   const layer = L.geoJSON(data, {
+    style: getStyle,
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
+
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
 }
