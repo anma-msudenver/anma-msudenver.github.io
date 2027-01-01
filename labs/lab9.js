@@ -60,3 +60,16 @@ async function loadNeighborhoods() {
 }
 
 loadNeighborhoods();
+
+const legend = L.control({ position: "bottomright" });
+ 
+legend.onAdd = function () {
+  const box = L.DomUtil.create("div", "legend");
+  box.innerHTML = "<b>Homes that are rented</b><br>";
+  for (const c of classes) {
+    box.innerHTML += `<span style="background: ${c.color}"></span>${c.label}<br>`;
+  }
+  return box;
+};
+ 
+legend.addTo(map);
