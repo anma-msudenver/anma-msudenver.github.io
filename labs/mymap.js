@@ -44,6 +44,13 @@ function addPopup(feature, layer) {
      ${info.nocar.toFixed(1)}% of the households have no car<br>
      ${info.households.toLocaleString()} households`
   );
+  layer.on("mouseover", () => {
+    document.querySelector("#hoverText").textContent =
+      `${info.name}: ${info.nocar.toFixed(1)}%`;
+  });
+  layer.on("mouseout", () => {
+    document.querySelector("#hoverText").textContent = "Point at a neighborhood";
+  });
 }
 
 async function loadNeighborhoods() {
@@ -59,15 +66,6 @@ async function loadNeighborhoods() {
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
   map.fitBounds(layer.getBounds());
-  for (const c of classes) {
-    c.count = 0;
-    for (const feature of data.features) {
-      if (getColor(feature.properties.nocar) === c.color) {
-        c.count = c.count + 1;
-      }
-    }
-  }
-  legend.addTo(map);
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
 }
 
@@ -79,7 +77,20 @@ legend.onAdd = function () {
   const box = L.DomUtil.create("div", "legend");
   box.innerHTML = "<b>Households without a car</b><br>";
   for (const c of classes) {
-    box.innerHTML += `<span style="background: ${c.color}"></span>${c.label} (${c.count})<br>`;
+    box.innerHTML += `<span style="background: ${c.color}"></span>${c.label}<br>`;
   }
   return box;
 };
+
+legend.addTo(map);
+
+const hoverBox = L.control({ position: "topright" });
+
+hoverBox.onAdd = function () {
+  const box = L.DomUtil.create("div", "legend");
+  box.id = "hoverText";
+  box.textContent = "Point at a neighborhood";
+  return box;
+};
+
+hoverBox.addTo(map);
