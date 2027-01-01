@@ -46,6 +46,7 @@ async function loadNeighborhoods() {
     onEachFeature: addPopup,
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
+  layer.on("add", () => layer.bringToBack());
   layerControl.addOverlay(layer, "Neighborhoods");
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
