@@ -72,7 +72,7 @@ async function loadTrees() {
     onEachFeature: addPopup,
     attribution: "Trees: GIS 3410 student project, MSU Denver"
   }).addTo(map);
-  
+
   layerControl.addOverlay(layer, "My trees");
 
   map.fitBounds(layer.getBounds());
@@ -94,3 +94,54 @@ legend.onAdd = function () {
 };
 
 legend.addTo(map);
+
+const cityUrl = "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PARK_TREEINVENTORY_P/FeatureServer/241";
+const citySummary = document.querySelector("#city-summary");
+ 
+function makeCityCircle(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: "#666666",
+    weight: 1,
+    fillColor: "#ffffff",
+    fillOpacity: 0.8
+  });
+}
+
+function addCityPopup(feature, layer) {
+  const info = feature.properties;
+  layer.bindPopup(
+    `<b>${info.SPECIES_COMMON}</b><br>
+     Condition: ${info.CONDITION}<br>
+     From the city's list`
+  );
+}
+
+async function loadCityTrees() {
+  const params = new URLSearchParams({
+    where: "NEIGHBOR = 'Auraria' AND SPECIES_COMMON NOT LIKE '%Vacant%' AND SPECIES_COMMON NOT LIKE '%Stump%'",
+    outFields: "SPECIES_COMMON,CONDITION",
+    f: "geojson"
+  });
+  const response = await fetch(`${cityUrl}/query?${params}`);
+  if (!response.ok) {
+    citySummary.textContent = "Sorry, the city's trees could not be loaded.";
+    return;
+  }
+  const data = await response.json();
+  if (data.error) {
+    citySummary.textContent = "Sorry, the city's trees could not be loaded.";
+    console.log(data.error);
+    return;
+  }
+  const cityLayer = L.geoJSON(data, {
+    pointToLayer: makeCityCircle,
+    onEachFeature: addCityPopup,
+    attribution: "City trees: City and County of Denver"
+  }).addTo(map);
+  cityLayer.bringToBack();
+  layerControl.addOverlay(cityLayer, "The city's trees");
+  citySummary.textContent = `Trees on the city's list: ${data.features.length.toLocaleString()}`;
+}
+
+loadCityTrees();
