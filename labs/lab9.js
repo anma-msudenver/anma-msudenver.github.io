@@ -8,6 +8,23 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 const summary = document.querySelector("#summary");
 
+const classes = [
+  { min: 80, color: "#810f7c", label: "80% or more" },
+  { min: 60, color: "#8856a7", label: "60% to under 80%" },
+  { min: 40, color: "#8c96c6", label: "40% to under 60%" },
+  { min: 20, color: "#b3cde3", label: "20% to under 40%" },
+  { min: 0, color: "#edf8fb", label: "Under 20%" }
+];
+
+function getColor(value) {
+  for (const c of classes) {
+    if (value >= c.min) {
+      return c.color;
+    }
+  }
+  return "#cccccc";
+}
+
 async function loadNeighborhoods() {
   const response = await fetch("../data/neighborhoods.geojson");
   if (!response.ok) {
