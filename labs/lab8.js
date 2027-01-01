@@ -17,7 +17,7 @@ const baseMaps = {
 const layerControl = L.control.layers(baseMaps).addTo(map);
 
 const summary = document.querySelector("#summary");
-const menu = document.querySelector("#nbhdMenu");
+const menu = document.querySelector("#popMenu");
 
 const neighborhoodStyle = {
   color: "#5B2C83",
@@ -45,25 +45,18 @@ async function loadNeighborhoods() {
   const layer = L.geoJSON(data, {
     style: neighborhoodStyle,
     onEachFeature: addPopup,
+    filter: (feature) => feature.properties.population >= Number(menu.value),
     attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
   layer.on("add", () => layer.bringToBack());
   layerControl.addOverlay(layer, "Neighborhoods");
   map.fitBounds(layer.getBounds());
   summary.textContent = `Neighborhoods on the map: ${data.features.length}`;
-  data.features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
-  for (const feature of data.features) {
-    const option = document.createElement("option");
-    option.textContent = feature.properties.name;
-    menu.append(option);
-  }
   menu.addEventListener("change", () => {
-    layer.eachLayer((item) => {
-      if (item.feature.properties.name === menu.value) {
-        map.fitBounds(item.getBounds());
-        item.openPopup();
-      }
-    });
+    layer.clearLayers();
+    layer.addData(data);
+    layer.bringToBack();
+    summary.textContent = `Neighborhoods on the map: ${layer.getLayers().length}`;
   });
   loadLibraries();
 }
