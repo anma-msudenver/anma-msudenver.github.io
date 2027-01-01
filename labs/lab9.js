@@ -17,6 +17,9 @@ const classes = [
 ];
 
 function getColor(value) {
+  if (value === null) {
+    return "#cccccc";
+  }
   for (const c of classes) {
     if (value >= c.min) {
       return c.color;
