@@ -7,6 +7,13 @@ const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 const summary = document.querySelector("#summary");
 
+const neighborhoodStyle = {
+  color: "#5B2C83",
+  weight: 1.5,
+  fillColor: "#B39DDB",
+  fillOpacity: 0.3
+};
+
 function addPopup(feature, layer) {
   const info = feature.properties;
   layer.bindPopup(
@@ -24,7 +31,9 @@ async function loadNeighborhoods() {
   }
   const data = await response.json();
   const layer = L.geoJSON(data, {
-    onEachFeature: addPopup
+    style: neighborhoodStyle,
+    onEachFeature: addPopup,
+    attribution: "Neighborhoods: City and County of Denver"
   }).addTo(map);
 
   map.fitBounds(layer.getBounds());
