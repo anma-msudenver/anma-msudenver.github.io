@@ -12,7 +12,7 @@ const layerUrl = "https://services5.arcgis.com/uv9ZRM2b74388t77/arcgis/rest/serv
 async function loadTrees() {
   const params = new URLSearchParams({
     where: "1=1",
-    outFields: "specie,health,height_ft,date_collected",
+    outFields: "species,health,height_ft,date_collected",
     f: "geojson"
   });
   const response = await fetch(`${layerUrl}/query?${params}`);
