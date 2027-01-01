@@ -1,11 +1,11 @@
 const map = L.map("map").setView([39.744, -105.006], 16);
- 
+
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   opacity: 0.5,
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
- 
+
 const summary = document.querySelector("#summary");
 const layerUrl = "https://services5.arcgis.com/uv9ZRM2b74388t77/arcgis/rest/services/Tree_anma/FeatureServer/0";
 const layerControl = L.control.layers(null, null, { collapsed: false }).addTo(map);
@@ -25,7 +25,7 @@ function getColor(species) {
   }
   return "#999999";
 }
- 
+
 function makeCircle(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 8,
@@ -50,6 +50,32 @@ function addPopup(feature, layer) {
   );
 }
 
+const healthMenu = document.querySelector("#health");
+let treeData = null;
+
+function isVisible(feature) {
+  return healthMenu.value === "all" || feature.properties.health === healthMenu.value;
+}
+
+const treeLayer = L.geoJSON(null, {
+  filter: isVisible,
+  pointToLayer: makeCircle,
+  onEachFeature: addPopup,
+  attribution: "Trees: GIS 3410 student project, MSU Denver"
+}).addTo(map);
+layerControl.addOverlay(treeLayer, "My trees");
+
+function showTrees() {
+  if (treeData === null) {
+    return;
+  }
+  treeLayer.clearLayers();
+  treeLayer.addData(treeData);
+  summary.textContent = `Trees that I mapped: ${treeLayer.getLayers().length}`;
+}
+
+healthMenu.addEventListener("change", showTrees);
+
 async function loadTrees() {
   const params = new URLSearchParams({
     where: "1=1",
@@ -67,18 +93,11 @@ async function loadTrees() {
     console.log(data.error);
     return;
   }
-  const layer = L.geoJSON(data, {
-    pointToLayer: makeCircle,
-    onEachFeature: addPopup,
-    attribution: "Trees: GIS 3410 student project, MSU Denver"
-  }).addTo(map);
-
-  layerControl.addOverlay(layer, "My trees");
-
-  map.fitBounds(layer.getBounds());
-  summary.textContent = `Trees that I mapped: ${data.features.length}`;
+  treeData = data;
+  showTrees();
+  map.fitBounds(treeLayer.getBounds());
 }
- 
+
 loadTrees();
 
 const legend = L.control({ position: "bottomright" });
@@ -97,7 +116,7 @@ legend.addTo(map);
 
 const cityUrl = "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PARK_TREEINVENTORY_P/FeatureServer/241";
 const citySummary = document.querySelector("#city-summary");
- 
+
 function makeCityCircle(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 4,
