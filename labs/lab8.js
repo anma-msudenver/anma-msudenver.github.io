@@ -32,6 +32,12 @@ function addPopup(feature, layer) {
      ${info.population.toLocaleString()} people<br>
      ${Math.round(info.renters)}% of the homes are rented`
   );
+  layer.on("mouseover", () => {
+    layer.setStyle({ weight: 4, fillOpacity: 0.6 });
+  });
+  layer.on("mouseout", () => {
+    layer.setStyle(neighborhoodStyle);
+  });
 }
 
 async function loadNeighborhoods() {
